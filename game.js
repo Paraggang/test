@@ -1,9 +1,9 @@
 // ============================================
 // LEVEL DEVIL - GAME ENGINE
 // Core game logic, physics, and rendering
-// VERSION: 2025-12-05-v4 - COMPLETE REBUILD
+// VERSION: 2025-12-05-v5 - ENHANCED
 // ============================================
-console.log('[game.js] VERSION 2025-12-05-v4 LOADED');
+console.log('[game.js] VERSION 2025-12-05-v5 LOADED');
 
 // Game State
 const GameState = {
