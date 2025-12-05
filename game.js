@@ -224,11 +224,11 @@ class LevelDevil {
                 progressText.textContent = `${doorLevelsCompleted}/5`;
             }
 
-            // Lock/unlock cards
+            // Lock/unlock cards - UNLOCKED FOR TESTING
             card.classList.remove('locked', 'completed');
-            if (door > 1 && this.levelsCompleted < (door - 1) * 5) {
-                card.classList.add('locked');
-            }
+            // if (door > 1 && this.levelsCompleted < (door - 1) * 5) {
+            //     card.classList.add('locked');
+            // }
             if (doorLevelsCompleted === 5) {
                 card.classList.add('completed');
             }
@@ -236,7 +236,8 @@ class LevelDevil {
     }
 
     selectDoor(doorNum) {
-        if (doorNum > 1 && this.levelsCompleted < (doorNum - 1) * 5) return;
+        // UNLOCKED FOR TESTING - removed lock check
+        // if (doorNum > 1 && this.levelsCompleted < (doorNum - 1) * 5) return;
 
         this.selectedDoor = doorNum;
         const selector = document.getElementById('level-selector');
@@ -265,9 +266,11 @@ class LevelDevil {
 
             if (levelIndex < this.levelsCompleted) {
                 btn.classList.add('completed');
-            } else if (levelIndex > this.levelsCompleted) {
-                btn.classList.add('locked');
             }
+            // UNLOCKED FOR TESTING - removed lock check
+            // else if (levelIndex > this.levelsCompleted) {
+            //     btn.classList.add('locked');
+            // }
 
             btn.onclick = () => this.selectLevel(levelIndex);
             levelsRow.appendChild(btn);
@@ -277,7 +280,8 @@ class LevelDevil {
     }
 
     selectLevel(levelIndex) {
-        if (levelIndex > this.levelsCompleted) return;
+        // UNLOCKED FOR TESTING - removed lock check
+        // if (levelIndex > this.levelsCompleted) return;
 
         this.currentLevel = levelIndex;
         this.loadLevel(levelIndex);
