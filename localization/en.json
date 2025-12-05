@@ -1,0 +1,82 @@
+{
+    "meta": {
+        "language": "English",
+        "code": "en",
+        "version": "1.0"
+    },
+    "menu": {
+        "play": "PLAY",
+        "selectDoor": "SELECT DOOR",
+        "settings": "SETTINGS",
+        "quit": "QUIT"
+    },
+    "game": {
+        "deaths": "Deaths",
+        "levels": "Levels",
+        "streak": "Streak",
+        "timer": "Time",
+        "paused": "PAUSED",
+        "resume": "RESUME",
+        "restart": "RESTART",
+        "levelSelect": "LEVEL SELECT",
+        "quitToMenu": "QUIT TO MENU"
+    },
+    "doors": {
+        "door1": "DOOR 1",
+        "door2": "DOOR 2",
+        "door3": "DOOR 3",
+        "door4": "DOOR 4",
+        "pits": "PITS",
+        "spikes": "SPIKES",
+        "push": "PUSH",
+        "springs": "SPRINGS"
+    },
+    "win": {
+        "title": "LEVEL COMPLETE!",
+        "time": "Time",
+        "deaths": "Deaths",
+        "xpEarned": "XP Earned",
+        "nextLevel": "NEXT LEVEL",
+        "replay": "REPLAY"
+    },
+    "death": {
+        "messages": [
+            "YOU DIED!",
+            "OUCH!",
+            "TRY AGAIN!",
+            "GOTCHA!",
+            "NOPE!",
+            "SO CLOSE!",
+            "ALMOST!",
+            "NOT TODAY!",
+            "TRICKED!",
+            "RIP"
+        ]
+    },
+    "settings": {
+        "title": "SETTINGS",
+        "audio": "Audio",
+        "gameplay": "Gameplay",
+        "musicVolume": "Music Volume",
+        "sfxVolume": "SFX Volume",
+        "screenShake": "Screen Shake",
+        "showTimer": "Show Timer",
+        "deathParticles": "Death Particles",
+        "dangerZone": "Danger Zone",
+        "resetProgress": "RESET ALL PROGRESS",
+        "confirmReset": "Are you sure? This cannot be undone!"
+    },
+    "achievements": {
+        "unlocked": "ACHIEVEMENT UNLOCKED!",
+        "firstBlood": "First Blood",
+        "speedrunner": "Speedrunner",
+        "deathless": "Deathless",
+        "persistent": "Persistent",
+        "weekWarrior": "Week Warrior"
+    },
+    "tutorial": {
+        "move": "Use ARROW KEYS or WASD to move",
+        "jump": "Press SPACE or W to jump",
+        "restart": "Press R to restart"
+    }
+}

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level Devil - Ascension of the Trickster</title>
+    <link rel="stylesheet" href="styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@400;700;900&family=Creepster&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="game-container">
+        <!-- Main Menu -->
+        <div id="main-menu" class="screen active">
+            <div class="menu-bg">
+                <div class="torch torch-left"></div>
+                <div class="torch torch-right"></div>
+                <div class="demon-silhouette"></div>
+            </div>
+            <div class="menu-content">
+                <h1 class="game-title">
+                    <span class="title-level" data-i18n="menu.level">LEVEL</span>
+                    <span class="title-devil">DEVIL</span>
+                    <div class="title-drip"></div>
+                </h1>
+                <p class="subtitle">Ascension of the Trickster</p>
+                <div class="menu-buttons">
+                    <button id="play-btn" class="menu-btn play-btn" data-i18n="menu.play">▶ PLAY</button>
+                    <button id="level-select-btn" class="menu-btn" data-i18n="menu.selectDoor">🚪 SELECT DOOR</button>
+                    <button id="settings-btn" class="menu-btn" data-i18n="menu.settings">⚙ SETTINGS</button>
+                </div>
+                <div class="stats-display">
+                    <div class="stat-item">
+                        <span class="stat-icon">💀</span>
+                        <span id="total-deaths">0</span>
+                        <span class="stat-label" data-i18n="game.deaths">Deaths</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">🏆</span>
+                        <span id="levels-completed">0/20</span>
+                        <span class="stat-label" data-i18n="game.levels">Levels</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">🔥</span>
+                        <span id="streak-count">0</span>
+                        <span class="stat-label" data-i18n="game.streak">Streak</span>
+                    </div>
+                </div>
+                <div class="footer">
+                    <span>v1.0 | Level Devil © 2024</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Door Select (Grid) -->
+        <div id="level-select" class="screen">
+            <div class="screen-header">
+                <button id="back-to-menu" class="back-btn">← BACK</button>
+                <h2>SELECT DOOR</h2>
+            </div>
+            <div class="doors-grid">
+                <!-- Door 1: PITS -->
+                <div class="door-card" data-door="1">
+                    <div class="door-icon">🕳️</div>
+                    <h3 class="door-title">DOOR 1</h3>
+                    <p class="door-theme">PITS</p>
+                    <div class="door-progress">
+                        <div class="level-dots">
+                            <span class="level-dot" data-level="1"></span>
+                            <span class="level-dot" data-level="2"></span>
+                            <span class="level-dot" data-level="3"></span>
+                            <span class="level-dot" data-level="4"></span>
+                            <span class="level-dot boss" data-level="5"></span>
+                        </div>
+                        <span class="progress-text">0/5</span>
+                    </div>
+                </div>
+                <!-- Door 2: SPIKES -->
+                <div class="door-card" data-door="2">
+                    <div class="door-icon">⚔️</div>
+                    <h3 class="door-title">DOOR 2</h3>
+                    <p class="door-theme">SPIKES</p>
+                    <div class="door-progress">
+                        <div class="level-dots">
+                            <span class="level-dot" data-level="1"></span>
+                            <span class="level-dot" data-level="2"></span>
+                            <span class="level-dot" data-level="3"></span>
+                            <span class="level-dot" data-level="4"></span>
+                            <span class="level-dot boss" data-level="5"></span>
+                        </div>
+                        <span class="progress-text">0/5</span>
+                    </div>
+                </div>
+                <!-- Door 3: PUSH -->
+                <div class="door-card" data-door="3">
+                    <div class="door-icon">📦</div>
+                    <h3 class="door-title">DOOR 3</h3>
+                    <p class="door-theme">PUSH</p>
+                    <div class="door-progress">
+                        <div class="level-dots">
+                            <span class="level-dot" data-level="1"></span>
+                            <span class="level-dot" data-level="2"></span>
+                            <span class="level-dot" data-level="3"></span>
+                            <span class="level-dot" data-level="4"></span>
+                            <span class="level-dot boss" data-level="5"></span>
+                        </div>
+                        <span class="progress-text">0/5</span>
+                    </div>
+                </div>
+                <!-- Door 4: SPRINGS -->
+                <div class="door-card" data-door="4">
+                    <div class="door-icon">🦘</div>
+                    <h3 class="door-title">DOOR 4</h3>
+                    <p class="door-theme">SPRINGS</p>
+                    <div class="door-progress">
+                        <div class="level-dots">
+                            <span class="level-dot" data-level="1"></span>
+                            <span class="level-dot" data-level="2"></span>
+                            <span class="level-dot" data-level="3"></span>
+                            <span class="level-dot" data-level="4"></span>
+                            <span class="level-dot boss" data-level="5"></span>
+                        </div>
+                        <span class="progress-text">0/5</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Level Selector (appears when door clicked) -->
+            <div id="level-selector" class="hidden">
+                <h3 id="selected-door-title">DOOR 1: PITS</h3>
+                <div class="levels-row">
+                    <button class="level-btn" data-level="0">1-1</button>
+                    <button class="level-btn" data-level="1">1-2</button>
+                    <button class="level-btn" data-level="2">1-3</button>
+                    <button class="level-btn" data-level="3">1-4</button>
+                    <button class="level-btn boss" data-level="4">1-5 👿</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div id="game-hud">
+                <div class="hud-left">
+                    <span id="current-level">Door 1 | 1-1</span>
+                    <span id="level-name">First Steps</span>
+                </div>
+                <div class="hud-center">
+                    <span id="death-counter">💀 0</span>
+                </div>
+                <div class="hud-right">
+                    <span id="timer">0:00</span>
+                    <button id="pause-btn">⏸</button>
+                </div>
+            </div>
+            <canvas id="game-canvas"></canvas>
+
+            <!-- Death Overlay -->
+            <div id="death-overlay" class="overlay hidden">
+                <div class="death-content">
+                    <div class="death-skull">💀</div>
+                    <div class="death-message">YOU DIED!</div>
+                </div>
+            </div>
+
+            <!-- Win Overlay -->
+            <div id="win-overlay" class="overlay hidden">
+                <div class="win-content">
+                    <div class="confetti-container"></div>
+                    <h2 class="win-title">★ LEVEL COMPLETE! ★</h2>
+                    <div class="win-stats">
+                        <div class="stat-row">
+                            <span class="stat-label">Time:</span>
+                            <span id="level-time" class="stat-value">0:00</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Deaths:</span>
+                            <span id="level-deaths" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-row highlight">
+                            <span class="stat-label">XP Earned:</span>
+                            <span id="xp-earned" class="stat-value">+50</span>
+                        </div>
+                    </div>
+                    <div class="win-buttons">
+                        <button id="replay-btn" class="menu-btn small">↻ REPLAY</button>
+                        <button id="next-level-btn" class="menu-btn play-btn">NEXT →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pause Menu -->
+        <div id="pause-menu" class="overlay hidden">
+            <div class="pause-content">
+                <h2>⏸ PAUSED</h2>
+                <div class="pause-buttons">
+                    <button id="resume-btn" class="menu-btn">▶ RESUME</button>
+                    <button id="restart-btn" class="menu-btn">↻ RESTART</button>
+                    <button id="level-select-from-pause" class="menu-btn">🚪 LEVEL SELECT</button>
+                    <button id="quit-btn" class="menu-btn danger">✕ QUIT</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings -->
+        <div id="settings-screen" class="screen">
+            <div class="screen-header">
+                <button id="settings-back" class="back-btn">← BACK</button>
+                <h2>⚙ SETTINGS</h2>
+            </div>
+            <div class="settings-content">
+                <div class="settings-section">
+                    <h3>🔊 Audio</h3>
+                    <div class="setting-row">
+                        <label>Music Volume</label>
+                        <input type="range" id="music-vol" min="0" max="100" value="70">
+                        <span class="range-value">70%</span>
+                    </div>
+                    <div class="setting-row">
+                        <label>SFX Volume</label>
+                        <input type="range" id="sfx-vol" min="0" max="100" value="80">
+                        <span class="range-value">80%</span>
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <h3>🎮 Gameplay</h3>
+                    <div class="setting-row">
+                        <label>Screen Shake</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="screen-shake" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-row">
+                        <label>Show Timer</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="show-timer" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-row">
+                        <label>Death Particles</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="death-particles" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+                <div class="settings-section danger-zone">
+                    <h3>⚠ Danger Zone</h3>
+                    <button id="reset-progress" class="menu-btn danger">🗑️ RESET ALL PROGRESS</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Achievement Toast -->
+    <div id="achievement-toast" class="toast hidden">
+        <div class="toast-icon">🏆</div>
+        <div class="toast-content">
+            <span class="toast-title">Achievement Unlocked!</span>
+            <span class="toast-name"></span>
+        </div>
+    </div>
+
+    <!-- 3rd Party Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <!-- Game Scripts - Cache Bust v3 -->
+    <script src="assets.js?v=3"></script>
+    <script src="particles.js?v=3"></script>
+    <script src="analytics.js?v=3"></script>
+    <script src="localization.js?v=3"></script>
+    <script src="levels.js?v=3"></script>
+    <script src="game.js?v=3"></script>
+</body>
+
+</html>
